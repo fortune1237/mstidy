@@ -8,7 +8,10 @@ describe('Quote requirements', () => {
       expect(quoteSchema.safeParse({ ...valid, [key]: '' }).success).toBe(false);
     }
   });
-  it('offers exactly the four offered services', () => expect(serviceNames).toEqual(['Post-Construction Cleaning','Post-Renovation Cleaning','Property Transition Cleaning (Move-In/Move-Out)','Fumigation Services']));
+  it('offers exactly the offered services', () => expect(serviceNames).toEqual(['Post-Construction Cleaning','Post-Renovation Cleaning','Property Transition Cleaning (Move-In/Move-Out)','Fumigation Services','Relocation Concierge','Estate & Common-Area Cleaning']));
+  it('accepts the new services and Residential estate', () => {
+    for (const service of ['Relocation Concierge', 'Estate & Common-Area Cleaning']) expect(quoteSchema.safeParse({ ...valid, service, property_type: 'Residential estate' }).success).toBe(true);
+  });
   it('rejects submissions without privacy consent', () => expect(quoteSchema.safeParse({ ...valid, privacy_consent: false }).success).toBe(false));
   it('rejects the spam trap', () => expect(quoteSchema.safeParse({ ...valid, website: 'spam' }).success).toBe(false));
   it('rejects invalid calendar dates', () => expect(quoteSchema.safeParse({ ...valid, preferred_date: '2026-02-31' }).success).toBe(false));

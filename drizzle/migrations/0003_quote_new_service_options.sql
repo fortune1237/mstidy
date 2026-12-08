@@ -1,0 +1,4 @@
+ALTER TABLE public.quote_requests DROP CONSTRAINT IF EXISTS quote_requests_service_check;
+ALTER TABLE public.quote_requests ADD CONSTRAINT quote_requests_service_check CHECK (service IN ('Post-Construction Cleaning','Post-Renovation Cleaning','Property Transition Cleaning (Move-In/Move-Out)','Deep Cleaning','Fumigation Services','Relocation Concierge','Estate & Common-Area Cleaning'));
+ALTER TABLE public.quote_requests DROP CONSTRAINT IF EXISTS quote_requests_property_type_check;
+ALTER TABLE public.quote_requests ADD CONSTRAINT quote_requests_property_type_check CHECK (property_type IN ('Apartment','House','Office','Commercial property','Residential estate','Other'));
