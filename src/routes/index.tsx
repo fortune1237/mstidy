@@ -10,9 +10,9 @@ import office from "@/assets/office.jpg";
 import relocation from "@/assets/mstidy-relocation.jpg";
 import estate from "@/assets/mstidy-estate.jpg";
 
-const TITLE = "MsTidy Abuja — Post-Construction & Property Turnover Cleaning";
+const TITLE = "MsTidy Abuja — Specialised Cleaning & Relocation Concierge";
 const DESC =
-  "MsTidy provides premium post-construction, renovation, property transition cleaning and fumigation for residential and commercial properties across FCT, Abuja. Request a tailored quote.";
+  "MsTidy prepares, relocates and maintains residential and commercial properties across FCT, Abuja — specialised cleaning and relocation concierge from one accountable partner. Request a tailored quote.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,11 +28,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const services = [
-  { n: "01", t: "Post-Construction Cleaning", d: "Removal of dust, debris, paint splatter and residue so newly built residential and commercial spaces are ready for handover." },
-  { n: "02", t: "Post-Renovation Cleaning", d: "Detailed cleaning after remodels of homes and business premises — fixtures, surfaces, floors and fine dust in every corner." },
-  { n: "03", t: "Property Transition Cleaning (Move-In/Move-Out)", d: "Property transition cleaning that leaves homes and offices fresh for the next occupant." },
-  { n: "04", t: "Fumigation Services", d: "Pest treatment for residential and commercial properties, tailored to the property and identified pest concerns, with preparation and re-entry guidance." },
+const categories = [
+  { n: "01", t: "Specialised Cleaning Services", href: "#specialised-cleaning", d: "Our mother service: detailed cleaning that prepares residential and commercial properties for inspection, occupation, business operations or handover.", items: ["Post-construction & post-renovation", "Property transition (move-in / move-out)", "Estate & common-area cleaning"] },
+  { n: "02", t: "Relocation Concierge", href: "#relocation-concierge", d: "A coordinated move for households, offices and businesses — planned, packed, transported and set up so you settle in quickly.", items: ["Move planning & coordination", "Packing & transportation", "Unpacking & setup support"] },
 ];
 
 const steps = [
@@ -43,17 +41,17 @@ const steps = [
 ];
 
 const pillars = [
-  { n: "01", title: "Specialised Cleaning Services", tag: "Post-construction · Post-renovation · Transition", intro: "Specialised cleaning for residential and commercial properties, addressing construction residue, renovation debris and accumulated dirt to prepare properties for inspection, occupation, business operations, presentation or handover.", image: hero, alt: "Newly finished living room after detailed post-construction cleaning", items: [
+  { n: "01", id: "specialised-cleaning", title: "Specialised Cleaning Services", tag: "Post-construction · Post-renovation · Transition", intro: "Specialised cleaning for residential and commercial properties, addressing construction residue, renovation debris and accumulated dirt to prepare properties for inspection, occupation, business operations, presentation or handover.", image: hero, alt: "Newly finished living room after detailed post-construction cleaning", items: [
     ["Post-Construction Detailing", "Removal of construction dust, cement and plaster residue, paint splashes, adhesive deposits and protective coverings, with detailed cleaning of floors, walls, windows, doors, fixtures and fittings ready for inspection and final handover."],
     ["Post-Renovation Detailing", "Removal of renovation dust, paint marks, adhesive residue, protective coverings and debris from surfaces, fixtures and fittings, restoring renovated spaces for occupation or continued use."],
     ["Property Transition Detailing", "Detailed cleaning before or after occupancy, tenancy changes, sales, leases or facility handovers, preparing interiors for incoming occupants, tenants, owners or business operations."],
   ] },
-  { n: "02", title: "Relocation Concierge", tag: "Household · Office · Business moves", intro: "Coordinated relocation for residential and commercial clients, handling the move through organised planning, careful packing, transportation and unpacking support.", image: relocation, alt: "Two movers carefully carrying wrapped furniture and boxes into an apartment", items: [
+  { n: "02", id: "relocation-concierge", title: "Relocation Concierge", tag: "Household · Office · Business moves", intro: "Coordinated relocation for residential and commercial clients, handling the move through organised planning, careful packing, transportation and unpacking support.", image: relocation, alt: "Two movers carefully carrying wrapped furniture and boxes into an apartment", items: [
     ["Move Planning & Coordination", "An assessment of moving requirements, followed by scheduling, packing arrangements, logistics and coordination of every stage for an orderly, efficient relocation."],
     ["Packing & Transportation", "Professional packing, wrapping, handling and transport of belongings, furniture, office contents and equipment from departure to destination."],
     ["Unpacking & Setup Support", "Unpacking, placement and organisation of belongings and furniture at the destination, helping you settle into new premises efficiently."],
   ] },
-  { n: "03", title: "Estate & Common-Area Cleaning", tag: "Residential estates · Commercial complexes", intro: "Structured routine, scheduled and periodic intensive cleaning that helps property and facility managers keep shared environments clean, organised and presentable.", image: estate, alt: "Clean, well-swept internal road of a residential estate with clear gutters", items: [
+  { n: "03", id: "estate-cleaning", title: "Estate & Common-Area Cleaning", tag: "Residential estates · Commercial complexes", intro: "Structured routine, scheduled and periodic intensive cleaning that helps property and facility managers keep shared environments clean, organised and presentable.", image: estate, alt: "Clean, well-swept internal road of a residential estate with clear gutters", items: [
     ["Estate Road & Street Cleaning", "Routine sweeping of internal roads, streets, pathways and outdoor areas, removing litter, leaves, dirt and visible waste."],
     ["Drainage & Gutter Cleaning", "Clearing silt, leaves and debris from drains and gutters to minimise blockages, stagnant water and flooding risk, especially in the rainy season."],
     ["Communal-Area Cleaning", "Sweeping, mopping, dusting and surface cleaning of entrances, walkways, lobbies, corridors, stairwells and communal halls."],
@@ -70,7 +68,10 @@ function Index() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4">Skip to content</a>
       <header className="absolute inset-x-0 top-0 z-10">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 text-primary-foreground md:px-6">
-          <a href="#" className="font-display text-2xl font-semibold">MsTidy<span className="text-brass">.</span></a>
+          <a href="#" aria-label="MsTidy home" className="grid min-w-0 max-w-[15rem] text-milk sm:max-w-none">
+            <span className="font-display text-3xl font-bold leading-none md:text-4xl">MsTidy</span>
+            <span className="mt-1.5 text-[0.65rem] font-bold uppercase leading-snug tracking-[0.12em] md:text-xs">Post-Construction & Property Transition Specialists</span>
+          </a>
           <div className="hidden gap-8 text-sm font-medium md:flex">
             <a href="#services" className="hover:text-brass">Services</a>
             <a href="#process" className="hover:text-brass">Process</a>
@@ -91,10 +92,9 @@ function Index() {
         <img src={hero} alt="Spotless newly finished living room" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-primary/20" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 text-primary-foreground md:px-6 md:pb-16">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-tagline">Post-Construction & Property Turnover Specialists</p>
-          <h1 className="text-6xl leading-tight md:text-7xl">MsTidy<span className="text-brass">.</span></h1>
-          <p className="mt-4 max-w-3xl font-display text-3xl leading-tight md:text-5xl">From construction dust to <em className="text-brass">move-in ready.</em></p>
-          <p className="mt-5 max-w-xl text-base opacity-90 md:text-lg">Premium cleaning for newly built, renovated and transitioning residential and commercial properties across FCT, Abuja.</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-tagline">Specialised Cleaning · Relocation Concierge · FCT, Abuja</p>
+          <h1 className="max-w-4xl text-5xl leading-tight md:text-7xl">Every property transition, <em className="text-brass">handled end to end.</em></h1>
+          <p className="mt-6 max-w-2xl text-base opacity-90 md:text-lg">From construction handover to moving day, MsTidy prepares, relocates and maintains residential and commercial properties — one accountable partner from start to finish.</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button asChild size="lg" className="h-12 bg-accent text-accent-foreground hover:bg-accent/90"><a href="#quote">Request a free quote<ArrowUpRight /></a></Button>
             <Button asChild size="lg" variant="ghost" className="h-12 border border-primary-foreground/40"><a href="#services">Our services</a></Button>
@@ -103,22 +103,22 @@ function Index() {
       </section>
 
       <section id="services" className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-24">
-        <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="max-w-xl text-4xl md:text-5xl">Specialist cleaning for every property transition.</h2>
-          <p className="max-w-sm text-muted-foreground">Homeowners, developers, contractors and businesses trust MsTidy to prepare spaces for occupancy.</p>
+        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <h2 className="max-w-xl text-4xl md:text-5xl">One partner. Two specialist services.</h2>
+          <p className="max-w-sm text-muted-foreground">Homeowners, developers, property managers and businesses rely on MsTidy whenever a property changes hands, finishes construction or moves.</p>
         </div>
-        <div className="grid border-t border-border md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.n} className="group border-b border-border p-8 transition-colors hover:bg-card md:[&:nth-child(odd)]:border-r lg:border-r">
-              <span className="font-display text-brass">{s.n}</span>
-              <h3 className="mt-6 break-words text-2xl">{s.t}</h3>
-              <p className="mt-3 text-muted-foreground">{s.d}</p>
-            </article>
+        <div className="grid gap-6 md:grid-cols-2">
+          {categories.map((c) => (
+            <a key={c.n} href={c.href} className="group flex min-w-0 flex-col rounded-sm border border-border bg-card p-8 transition-colors hover:border-primary md:p-10">
+              <span className="font-display text-brass">{c.n}</span>
+              <h3 className="mt-6 break-words text-3xl md:text-4xl">{c.t}</h3>
+              <p className="mt-4 text-muted-foreground">{c.d}</p>
+              <ul className="mt-6 grid gap-2 text-sm">
+                {c.items.map((it) => <li key={it} className="border-l-2 border-brass pl-3">{it}</li>)}
+              </ul>
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">See what's included<ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+            </a>
           ))}
-          <a href="#quote" className="flex flex-col justify-between bg-primary p-8 text-primary-foreground">
-            <span className="text-sm uppercase tracking-widest text-brass">Not sure what you need?</span>
-            <span className="mt-10 font-display text-3xl">Talk to us &rarr;</span>
-          </a>
         </div>
       </section>
 
@@ -161,7 +161,7 @@ function Index() {
           <div className="mt-14 grid gap-20 md:gap-28">
             {pillars.map((p, i) => (
               <Reveal key={p.n} className="min-w-0">
-                <article className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
+                <article id={p.id} className="scroll-mt-8 grid items-start gap-10 md:grid-cols-2 md:gap-14">
                   <figure className={`overflow-hidden md:sticky md:top-8 ${i % 2 ? "md:order-2" : ""}`}>
                     <img src={p.image} alt={p.alt} loading="lazy" width={1200} height={800} className="portfolio-img aspect-[3/2] w-full object-cover" />
                   </figure>
@@ -208,7 +208,7 @@ function Index() {
       <footer className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-10 text-sm md:flex-row">
           <span className="font-display text-xl">MsTidy<span className="text-brass">.</span></span>
-          <span className="opacity-70">© {new Date().getFullYear()} MsTidy. Post-Construction & Property Turnover Specialists.</span>
+          <span className="opacity-70">© {new Date().getFullYear()} MsTidy. Post-Construction & Property Transition Specialists.</span>
         </div>
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-20 flex h-16 items-center justify-between gap-3 border-t border-border bg-card px-5 md:hidden"><Button asChild variant="ghost"><a href="tel:+2348141282602"><Phone />Call MsTidy</a></Button><Button asChild><a href="#quote">Request a quote<ArrowUpRight /></a></Button></div>

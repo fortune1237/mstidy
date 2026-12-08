@@ -29,6 +29,13 @@
       "when": 1796741479690,
       "tag": "0003_quote_new_service_options",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796741981631,
+      "tag": "0004_quote_service_categories",
+      "breakpoints": true
     }
   ]
 }

@@ -165,7 +165,7 @@ function Dashboard() {
         </select>
         <select aria-label="Service" className="h-10 rounded-md border bg-background px-3 text-sm" value={service} onChange={(e) => setService(e.target.value)}>
           <option value="all">All services</option>
-          {serviceNames.map((s) => <option key={s} value={s}>{s}</option>)}
+          {[...new Set<string>([...serviceNames, ...rows.map((r) => r.service)])].map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </section>
 

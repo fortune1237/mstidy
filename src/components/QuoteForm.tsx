@@ -5,6 +5,10 @@ import { Button } from '@/components/ui/button';
 import { quoteSchema, serviceNames, propertyTypes } from '@/lib/quote-schema';
 import { submitQuote } from '@/lib/quotes.functions';
 
+const serviceHints: Record<(typeof serviceNames)[number], string> = {
+  'Specialised Cleaning Services': 'Post-construction, post-renovation, property transition and estate cleaning',
+  'Relocation Concierge': 'Move planning, packing, transportation and setup',
+};
 const fieldClass = 'w-full min-w-0 rounded-sm border border-input bg-card px-3 py-3 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring';
 export function QuoteForm() {
   const send = useServerFn(submitQuote);
@@ -34,7 +38,15 @@ export function QuoteForm() {
       <label className="grid gap-2 text-sm font-medium">Phone number<input required name="phone" type="tel" autoComplete="tel" minLength={7} maxLength={30} className={fieldClass} /></label>
       <label className="grid gap-2 text-sm font-medium sm:col-span-2">Email address<input required name="email" type="email" autoComplete="email" maxLength={255} className={fieldClass} /></label>
       <label className="grid gap-2 text-sm font-medium sm:col-span-2">Property location<input required name="property_location" maxLength={200} placeholder="Area and address in FCT, Abuja" className={fieldClass} /></label>
-      <label className="grid gap-2 text-sm font-medium sm:col-span-2">Service required<select required name="service" className={fieldClass}><option value="">Select a service</option>{serviceNames.map(s => <option key={s}>{s}</option>)}</select></label>
+      <fieldset className="grid min-w-0 gap-2 sm:col-span-2">
+        <legend className="mb-2 text-sm font-medium">Select a service</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {serviceNames.map(s => <label key={s} className="flex min-w-0 cursor-pointer items-start gap-3 rounded-sm border border-input bg-card p-4 transition-colors hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+            <input required type="radio" name="service" value={s} className="mt-1 size-4 shrink-0 accent-primary" />
+            <span className="min-w-0"><span className="block font-semibold">{s}</span><span className="mt-1 block text-xs text-muted-foreground">{serviceHints[s]}</span></span>
+          </label>)}
+        </div>
+      </fieldset>
       <label className="grid gap-2 text-sm font-medium">Property type<select required name="property_type" className={fieldClass}><option value="">Select property type</option>{propertyTypes.map(s => <option key={s}>{s}</option>)}</select></label>
       <label className="grid gap-2 text-sm font-medium">Preferred service date<input required type="date" name="preferred_date" className={fieldClass} /></label>
     </div>
