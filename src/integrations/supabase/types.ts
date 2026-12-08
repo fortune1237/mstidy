@@ -32,6 +32,7 @@ export type Database = {
           status: string
           submission_key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -74,6 +75,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
