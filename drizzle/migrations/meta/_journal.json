@@ -36,6 +36,13 @@
       "when": 1796741981631,
       "tag": "0004_quote_service_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796804299285,
+      "tag": "0005_allow_specialized_cleaning_label",
+      "breakpoints": true
     }
   ]
 }

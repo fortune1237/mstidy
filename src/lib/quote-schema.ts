@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** The two main service categories a client chooses between. */
-export const serviceNames = ['Specialised Cleaning Services', 'Relocation Concierge'] as const;
+export const serviceNames = ['Specialized Cleaning Services', 'Relocation Concierge'] as const;
 export const propertyTypes = ['Apartment', 'House', 'Office', 'Commercial property', 'Residential estate', 'Other'] as const;
 export const quoteSchema = z.object({
   name: z.string().trim().min(1, 'Please enter your name.').max(100),

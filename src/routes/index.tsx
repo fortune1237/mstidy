@@ -10,7 +10,7 @@ import office from "@/assets/office.jpg";
 import relocation from "@/assets/mstidy-relocation.jpg";
 import estate from "@/assets/mstidy-estate.jpg";
 
-const TITLE = "MsTidy Abuja — Specialised Cleaning & Relocation Concierge";
+const TITLE = "MsTidy Abuja — Specialized Cleaning & Relocation Concierge";
 const DESC =
   "MsTidy prepares, relocates and maintains residential and commercial properties across FCT, Abuja — specialised cleaning and relocation concierge from one accountable partner. Request a tailored quote.";
 
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
 });
 
 const categories = [
-  { n: "01", t: "Specialised Cleaning Services", href: "#specialised-cleaning", d: "Our mother service: detailed cleaning that prepares residential and commercial properties for inspection, occupation, business operations or handover.", items: ["Post-construction & post-renovation", "Property transition (move-in / move-out)", "Estate & common-area cleaning"] },
+  { n: "01", t: "Specialized Cleaning Services", href: "#specialised-cleaning", d: "Our mother service: detailed cleaning that prepares residential and commercial properties for inspection, occupation, business operations or handover.", items: ["Post-construction & post-renovation", "Property transition (move-in / move-out)", "Estate & common-area cleaning"] },
   { n: "02", t: "Relocation Concierge", href: "#relocation-concierge", d: "A coordinated move for households, offices and businesses — planned, packed, transported and set up so you settle in quickly.", items: ["Move planning & coordination", "Packing & transportation", "Unpacking & setup support"] },
 ];
 
@@ -41,7 +41,7 @@ const steps = [
 ];
 
 const pillars = [
-  { n: "01", id: "specialised-cleaning", title: "Specialised Cleaning Services", tag: "Post-construction · Post-renovation · Transition", intro: "Specialised cleaning for residential and commercial properties, addressing construction residue, renovation debris and accumulated dirt to prepare properties for inspection, occupation, business operations, presentation or handover.", image: hero, alt: "Newly finished living room after detailed post-construction cleaning", items: [
+  { n: "01", id: "specialised-cleaning", title: "Specialized Cleaning Services", tag: "Post-construction · Post-renovation · Transition", intro: "Specialized cleaning for residential and commercial properties, addressing construction residue, renovation debris and accumulated dirt to prepare properties for inspection, occupation, business operations, presentation or handover.", image: hero, alt: "Newly finished living room after detailed post-construction cleaning", items: [
     ["Post-Construction Detailing", "Removal of construction dust, cement and plaster residue, paint splashes, adhesive deposits and protective coverings, with detailed cleaning of floors, walls, windows, doors, fixtures and fittings ready for inspection and final handover."],
     ["Post-Renovation Detailing", "Removal of renovation dust, paint marks, adhesive residue, protective coverings and debris from surfaces, fixtures and fittings, restoring renovated spaces for occupation or continued use."],
     ["Property Transition Detailing", "Detailed cleaning before or after occupancy, tenancy changes, sales, leases or facility handovers, preparing interiors for incoming occupants, tenants, owners or business operations."],
@@ -92,7 +92,7 @@ function Index() {
         <img src={hero} alt="Spotless newly finished living room" width={1600} height={1104} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-primary/20" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 text-primary-foreground md:px-6 md:pb-16">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-tagline">Specialised Cleaning · Relocation Concierge · FCT, Abuja</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-tagline">Specialized Cleaning · Relocation Concierge · FCT, Abuja</p>
           <h1 className="max-w-4xl text-5xl leading-tight md:text-7xl">Every property transition, <em className="text-brass">handled end to end.</em></h1>
           <p className="mt-6 max-w-2xl text-base opacity-90 md:text-lg">From construction handover to moving day, MsTidy prepares, relocates and maintains residential and commercial properties — one accountable partner from start to finish.</p>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -154,7 +154,7 @@ function Index() {
       <section id="portfolio" className="border-t border-border">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">Our core: Specialised Cleaning</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">Our core: Specialized Cleaning</p>
             <h2 className="mt-4 max-w-3xl text-4xl md:text-5xl">Our Services in Action</h2>
             <p className="mt-5 max-w-2xl text-muted-foreground">Built on specialised cleaning, MsTidy delivers three independent service lines for residential and commercial properties — each available on its own.</p>
           </Reveal>

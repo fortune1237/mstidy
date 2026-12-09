@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { quoteSchema, serviceNames } from '@/lib/quote-schema';
-const valid = { name: 'Test Enquiry', phone: '+234 814 128 2602', email: 'quote-test@example.com', property_location: 'FCT, Abuja', service: 'Specialised Cleaning Services', property_type: 'Apartment', preferred_date: '2026-11-20', description: 'Post construction cleaning for a two bedroom apartment.', privacy_consent: true, website: '', submission_key: 'a307f5d1-1642-49e0-8c58-5fd0e2a8f119' };
+const valid = { name: 'Test Enquiry', phone: '+234 814 128 2602', email: 'quote-test@example.com', property_location: 'FCT, Abuja', service: 'Specialized Cleaning Services', property_type: 'Apartment', preferred_date: '2026-11-20', description: 'Post construction cleaning for a two bedroom apartment.', privacy_consent: true, website: '', submission_key: 'a307f5d1-1642-49e0-8c58-5fd0e2a8f119' };
 describe('Quote requirements', () => {
   it('accepts a complete enquiry', () => expect(quoteSchema.safeParse(valid).success).toBe(true));
   it('requires every requested field', () => {
@@ -8,7 +8,7 @@ describe('Quote requirements', () => {
       expect(quoteSchema.safeParse({ ...valid, [key]: '' }).success).toBe(false);
     }
   });
-  it('offers exactly the two main service categories', () => expect(serviceNames).toEqual(['Specialised Cleaning Services','Relocation Concierge']));
+  it('offers exactly the two main service categories', () => expect(serviceNames).toEqual(['Specialized Cleaning Services','Relocation Concierge']));
   it('accepts each category with Residential estate', () => {
     for (const service of serviceNames) expect(quoteSchema.safeParse({ ...valid, service, property_type: 'Residential estate' }).success).toBe(true);
   });

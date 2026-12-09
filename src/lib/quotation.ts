@@ -15,7 +15,7 @@ export const conditionLabels = { light: "Light", standard: "Standard", heavy: "H
 
 /** Scope checklists per service — descriptions only; the owner sets every price. */
 export const scopeTemplates: Record<string, string[]> = {
-  "Specialised Cleaning Services": ["Construction / renovation dust & debris removal", "Paint, cement & adhesive residue removal", "Window, frame & glass detailing", "Fixtures, fittings & sanitary ware detailing", "Floor cleaning & finishing"],
+  "Specialized Cleaning Services": ["Construction / renovation dust & debris removal", "Paint, cement & adhesive residue removal", "Window, frame & glass detailing", "Fixtures, fittings & sanitary ware detailing", "Floor cleaning & finishing"],
   "Relocation Concierge": ["Move assessment & planning", "Packing & wrapping materials", "Packing & handling", "Transportation", "Unpacking & setup support"],
   "Post-Construction Cleaning": ["Construction dust & debris removal", "Cement, plaster & paint residue removal", "Window, frame & glass detailing", "Floor scrubbing & finishing", "Fixtures, fittings & sanitary ware detailing"],
   "Post-Renovation Cleaning": ["Renovation dust removal (all surfaces)", "Paint & adhesive mark removal", "Protective covering removal", "Fixtures & fittings detailing", "Floor cleaning & finishing"],
