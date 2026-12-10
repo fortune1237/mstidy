@@ -6,7 +6,7 @@ import { quoteSchema, serviceNames, propertyTypes } from '@/lib/quote-schema';
 import { submitQuote } from '@/lib/quotes.functions';
 
 const serviceHints: Record<(typeof serviceNames)[number], string> = {
-  'Specialised Cleaning Services': 'Post-construction, post-renovation, property transition and estate cleaning',
+  'Specialized Cleaning Services': 'Post-construction, post-renovation, property transition and estate cleaning',
   'Relocation Concierge': 'Move planning, packing, transportation and setup',
 };
 const fieldClass = 'w-full min-w-0 rounded-sm border border-input bg-card px-3 py-3 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring';
